@@ -1,0 +1,45 @@
+# Once a week, refresh prices.json from models.dev and open (or update) a pull
+# request when a price changed or Anthropic released a model. Prices reach users
+# when the pull request is merged and they reinstall.
+#
+# Needs "Allow GitHub Actions to create and approve pull requests" under
+# Settings → Actions → General.
+name: Update prices
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch prices
+        run: python3 scripts/update_prices.py > "$RUNNER_TEMP/summary.md"
+
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet prices.json; then
+            echo "Prices unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C prices/update
+          git commit -am "chore(prices): update from models.dev"
+          git push --force origin prices/update
+          if gh pr view prices/update --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit prices/update --body-file "$RUNNER_TEMP/summary.md"
+          else
+            gh pr create --head prices/update --title "chore(prices): update from models.dev" \
+              --body-file "$RUNNER_TEMP/summary.md"
+          fi
