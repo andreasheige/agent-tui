@@ -1,5 +1,6 @@
 mod app;
 mod db;
+mod ingest;
 mod titles;
 mod ui;
 
@@ -14,17 +15,33 @@ use app::{App, View};
 const REFRESH: Duration = Duration::from_secs(2);
 
 fn main() -> Result<()> {
-    let conn = db::open(&db::default_path())?;
+    // AGENT_TUI_DB points at an agent-dashboard database to read instead of
+    // agent-tui's own index.
+    let (conn, mut indexer) = match std::env::var_os("AGENT_TUI_DB") {
+        Some(path) => (db::open(std::path::Path::new(&path))?, None),
+        None => {
+            let conn = ingest::open(&ingest::default_path())?;
+            let mut indexer = ingest::Indexer::new()?;
+            eprintln!("agent-tui: reading agent transcripts...");
+            indexer.refresh(&conn)?;
+            (conn, Some(indexer))
+        }
+    };
     let mut app = App::new();
     app.reload(&conn);
 
     let mut terminal = ratatui::init();
-    let result = run(&mut terminal, &mut app, &conn);
+    let result = run(&mut terminal, &mut app, &conn, indexer.as_mut());
     ratatui::restore();
     result
 }
 
-fn run(terminal: &mut ratatui::DefaultTerminal, app: &mut App, conn: &Connection) -> Result<()> {
+fn run(
+    terminal: &mut ratatui::DefaultTerminal,
+    app: &mut App,
+    conn: &Connection,
+    mut indexer: Option<&mut ingest::Indexer>,
+) -> Result<()> {
     let mut last = Instant::now();
     loop {
         terminal.draw(|f| ui::draw(f, app))?;
@@ -38,7 +55,11 @@ fn run(terminal: &mut ratatui::DefaultTerminal, app: &mut App, conn: &Connection
             return Ok(());
         }
         if last.elapsed() >= REFRESH {
+            let indexed = indexer.as_deref_mut().map(|ix| ix.refresh(conn)).transpose();
             app.reload(conn);
+            if let Err(e) = indexed {
+                app.error = Some(format!("indexing: {e:#}"));
+            }
             last = Instant::now();
         }
     }

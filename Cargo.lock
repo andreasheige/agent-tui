@@ -9,6 +9,7 @@ dependencies = [
  "anyhow",
  "ratatui",
  "rusqlite",
+ "serde",
  "serde_json",
 ]
 

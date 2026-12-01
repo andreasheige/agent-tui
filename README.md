@@ -4,7 +4,8 @@ A terminal dashboard for AI coding-agent sessions: Claude Code, Codex CLI,
 GitHub Copilot CLI and Pi. See where your agent hours and token spend go, per
 hour, per project and per day, without leaving the terminal.
 
-It reads a local SQLite database and never writes to it.
+It reads the agents' own transcript files on your machine. Nothing is sent
+anywhere.
 
 ## Views
 
@@ -43,20 +44,41 @@ such as a `claude -p` script run, shows its first prompt instead, dimmed.
 - **Concurrent agents** in the day view counts agents with an event in the
   same 5-minute slot, so a short pause between tool calls does not count as
   stopped.
-- **Cost** is an estimate. The database stores one total per session and
-  model, and each hour gets the share of it matching its share of that
-  model's tokens. Totals are exact; the split per hour is approximate.
-- Cost counts only models a session actually has tokens for, so zero-usage
-  placeholder records (Claude's `<synthetic>`) never add cost.
+- **Cost** is an estimate at API list prices from `prices.json`, which a
+  weekly job refreshes from [models.dev](https://models.dev). A model missing
+  from it shows "–" instead of a guess. To use your own rates, put the models
+  you want to change in `~/.agent-tui/prices.json`, in the same format; every
+  estimate is recomputed when a price changes. Where an agent reports its own
+  cost, that is used instead, so a local model through Pi costs $0 while its
+  time still counts. With a Pro, Max or Team subscription you pay a flat fee,
+  so the figure shows how much of it you use, not what you are billed.
+- **Tokens** are counted once per model response. Claude Code repeats a
+  response's usage on one line per content block, so counting lines would
+  roughly double the total.
+- Each hour gets the share of a session's cost that matches its share of the
+  session's tokens. Totals are exact; the split per hour is approximate.
 
 ## Data source
 
-agent-tui reads `~/.agent-dashboard/data.db`. Set `AGENT_TUI_DB` to read a
-different file. The database is written by agent-dashboard, a separate local
-indexer that watches the agents' transcripts. It is not published yet. Data is
-only as fresh as that indexer, so keep it running for live numbers.
+On start, agent-tui reads the transcripts each agent writes and keeps an index
+in `~/.agent-tui/index.db`. The first run reads everything, which takes a few
+seconds; after that it reads only what was appended, every 2 seconds, so the
+views stay live.
 
-The tables read are `sessions`, `events`, `token_usage` and `cost_estimates`.
+| Agent | Files read |
+|---|---|
+| Claude Code | `~/.claude/projects/` |
+| Codex CLI | `~/.codex/sessions/` |
+| GitHub Copilot CLI | `~/.copilot/` (or `$COPILOT_HOME`) |
+| Pi | `~/.pi/agent/sessions/` |
+
+Rows stay in the index when an agent later deletes an old transcript (Claude
+Code removes them after a set number of days), so history builds up from the
+first run on. Deleting the index rebuilds it from what is on disk, which loses
+the history of transcripts that are gone.
+
+Set `AGENT_TUI_DB` to read an existing agent-dashboard database instead. It is
+opened read-only.
 
 ## Install
 
@@ -67,7 +89,14 @@ cargo install --git https://github.com/andreasheige/agent-tui
 agent-tui
 ```
 
-From a clone: `cargo install --path .`
+From a clone:
+
+```sh
+git clone https://github.com/andreasheige/agent-tui
+cd agent-tui
+cargo install --path .
+agent-tui
+```
 
 ## Development
 
