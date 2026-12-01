@@ -1,11 +1,12 @@
-//! Read-only queries against agent-dashboard's SQLite database.
+//! Queries against the session database: agent-tui's own index, or an
+//! agent-dashboard database opened read-only.
 
 mod concurrency;
 mod hourly;
 mod periods;
 mod sessions;
 
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use anyhow::{Context, Result};
 use rusqlite::{Connection, OpenFlags};
@@ -19,14 +20,6 @@ pub use sessions::*;
 pub struct Today {
     pub sessions: i64,
     pub cost_usd: f64,
-}
-
-pub fn default_path() -> PathBuf {
-    if let Ok(p) = std::env::var("AGENT_TUI_DB") {
-        return PathBuf::from(p);
-    }
-    let home = std::env::var("HOME").unwrap_or_default();
-    Path::new(&home).join(".agent-dashboard/data.db")
 }
 
 /// Opens read-only: this app never writes to another tool's data.
