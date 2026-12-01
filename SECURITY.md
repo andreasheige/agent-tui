@@ -9,4 +9,4 @@ Please report security issues privately through
 [GitHub's private vulnerability reporting](https://github.com/andreasheige/agent-tui/security/advisories/new),
 not in a public issue. You can expect a reply within a week.
 
-Only the latest release on `master` is supported.
+Only the latest version on `main` is supported.
