@@ -1,34 +1,13 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-07",
   "note": "USD per million tokens, first-party API list prices from models.dev (provider -> model). Updated by scripts/update_prices.py. Cache writes at the 5-minute rate; a provider with no published cache-write rate has 0.",
   "models": {
-    "claude-fable-5-2": {
+    "claude-3-5-haiku": {
       "provider": "anthropic",
-      "input": 8,
-      "output": 40,
-      "cache_read": 0.2,
-      "cache_write": 10
-    },
-    "claude-mythos-5-2": {
-      "provider": "anthropic",
-      "input": 8,
-      "output": 40,
-      "cache_read": 0.2,
-      "cache_write": 10
-    },
-    "claude-fable-5-1": {
-      "provider": "anthropic",
-      "input": 10,
-      "output": 50,
-      "cache_read": 0.25,
-      "cache_write": 12.5
-    },
-    "claude-mythos-5-1": {
-      "provider": "anthropic",
-      "input": 10,
-      "output": 50,
-      "cache_read": 0.25,
-      "cache_write": 12.5
+      "input": 0.8,
+      "output": 4,
+      "cache_read": 0.08,
+      "cache_write": 1
     },
     "claude-fable-5": {
       "provider": "anthropic",
@@ -37,28 +16,63 @@
       "cache_read": 1,
       "cache_write": 12.5
     },
-    "claude-opus-5-5": {
+    "claude-fable-5-1": {
       "provider": "anthropic",
-      "input": 4,
-      "output": 20,
+      "input": 10,
+      "output": 50,
+      "cache_read": 0.25,
+      "cache_write": 12.5
+    },
+    "claude-fable-5-2": {
+      "provider": "anthropic",
+      "input": 8,
+      "output": 40,
       "cache_read": 0.2,
-      "cache_write": 5
+      "cache_write": 10
     },
-    "claude-opus-5": {
+    "claude-haiku-4-5": {
       "provider": "anthropic",
-      "input": 5,
-      "output": 25,
-      "cache_read": 0.5,
-      "cache_write": 6.25
+      "input": 1,
+      "output": 5,
+      "cache_read": 0.1,
+      "cache_write": 1.25
     },
-    "claude-opus-4-8": {
+    "claude-haiku-5-5": {
       "provider": "anthropic",
-      "input": 5,
-      "output": 25,
-      "cache_read": 0.5,
-      "cache_write": 6.25
+      "input": 0.1,
+      "output": 0.5,
+      "cache_read": 0.01,
+      "cache_write": 0.125
     },
-    "claude-opus-4-7": {
+    "claude-mythos-5-1": {
+      "provider": "anthropic",
+      "input": 10,
+      "output": 50,
+      "cache_read": 0.25,
+      "cache_write": 12.5
+    },
+    "claude-mythos-5-2": {
+      "provider": "anthropic",
+      "input": 8,
+      "output": 40,
+      "cache_read": 0.2,
+      "cache_write": 10
+    },
+    "claude-opus-4": {
+      "provider": "anthropic",
+      "input": 15,
+      "output": 75,
+      "cache_read": 1.5,
+      "cache_write": 18.75
+    },
+    "claude-opus-4-1": {
+      "provider": "anthropic",
+      "input": 15,
+      "output": 75,
+      "cache_read": 1.5,
+      "cache_write": 18.75
+    },
+    "claude-opus-4-5": {
       "provider": "anthropic",
       "input": 5,
       "output": 25,
@@ -72,42 +86,35 @@
       "cache_read": 0.5,
       "cache_write": 6.25
     },
-    "claude-opus-4-5": {
+    "claude-opus-4-7": {
       "provider": "anthropic",
       "input": 5,
       "output": 25,
       "cache_read": 0.5,
       "cache_write": 6.25
     },
-    "claude-opus-4-1": {
+    "claude-opus-4-8": {
       "provider": "anthropic",
-      "input": 15,
-      "output": 75,
-      "cache_read": 1.5,
-      "cache_write": 18.75
+      "input": 5,
+      "output": 25,
+      "cache_read": 0.5,
+      "cache_write": 6.25
     },
-    "claude-opus-4": {
+    "claude-opus-5": {
       "provider": "anthropic",
-      "input": 15,
-      "output": 75,
-      "cache_read": 1.5,
-      "cache_write": 18.75
+      "input": 5,
+      "output": 25,
+      "cache_read": 0.5,
+      "cache_write": 6.25
     },
-    "claude-sonnet-5-5": {
+    "claude-opus-5-5": {
       "provider": "anthropic",
-      "input": 2,
-      "output": 10,
-      "cache_read": 0.1,
-      "cache_write": 2.5
-    },
-    "claude-sonnet-5": {
-      "provider": "anthropic",
-      "input": 2,
-      "output": 10,
+      "input": 4,
+      "output": 20,
       "cache_read": 0.2,
-      "cache_write": 2.5
+      "cache_write": 5
     },
-    "claude-sonnet-4-6": {
+    "claude-sonnet-4": {
       "provider": "anthropic",
       "input": 3,
       "output": 15,
@@ -121,59 +128,59 @@
       "cache_read": 0.3,
       "cache_write": 3.75
     },
-    "claude-sonnet-4": {
+    "claude-sonnet-4-6": {
       "provider": "anthropic",
       "input": 3,
       "output": 15,
       "cache_read": 0.3,
       "cache_write": 3.75
     },
-    "claude-haiku-5-5": {
+    "claude-sonnet-5": {
       "provider": "anthropic",
-      "input": 0.1,
-      "output": 0.5,
-      "cache_read": 0.01,
-      "cache_write": 0.125
+      "input": 2,
+      "output": 10,
+      "cache_read": 0.2,
+      "cache_write": 2.5
     },
-    "claude-haiku-4-5": {
+    "claude-sonnet-5-5": {
       "provider": "anthropic",
-      "input": 1,
-      "output": 5,
-      "cache_read": 0.1,
-      "cache_write": 1.25
-    },
-    "claude-3-5-haiku": {
-      "provider": "anthropic",
-      "input": 0.8,
-      "output": 4,
-      "cache_read": 0.08,
-      "cache_write": 1
-    },
-    "gpt-6.2-sol": {
-      "provider": "openai",
       "input": 2,
       "output": 10,
       "cache_read": 0.1,
       "cache_write": 2.5
     },
-    "gpt-6.1-sol": {
+    "gemini-4-argon": {
+      "provider": "google",
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2,
+      "cache_write": 0
+    },
+    "gpt-5.4": {
+      "provider": "openai",
+      "input": 2.5,
+      "output": 15,
+      "cache_read": 0.25,
+      "cache_write": 0
+    },
+    "gpt-5.4-mini": {
+      "provider": "openai",
+      "input": 0.75,
+      "output": 4.5,
+      "cache_read": 0.075,
+      "cache_write": 0
+    },
+    "gpt-5.6-sol": {
+      "provider": "openai",
+      "input": 5,
+      "output": 30,
+      "cache_read": 0.5,
+      "cache_write": 6.25
+    },
+    "gpt-5.6-terra": {
       "provider": "openai",
       "input": 2,
-      "output": 10,
-      "cache_read": 0.1,
-      "cache_write": 2.5
-    },
-    "gpt-6.1-terra": {
-      "provider": "openai",
-      "input": 1,
-      "output": 5,
-      "cache_read": 0.05,
-      "cache_write": 1.25
-    },
-    "gpt-6-sol": {
-      "provider": "openai",
-      "input": 2,
-      "output": 10,
+      "output": 12,
       "cache_read": 0.2,
       "cache_write": 2.5
     },
@@ -191,40 +198,33 @@
       "cache_read": 0.01,
       "cache_write": 0.125
     },
-    "gpt-5.6-sol": {
-      "provider": "openai",
-      "input": 4,
-      "output": 20,
-      "cache_read": 0.4,
-      "cache_write": 5
-    },
-    "gpt-5.6-terra": {
+    "gpt-6-sol": {
       "provider": "openai",
       "input": 2,
-      "output": 12,
+      "output": 10,
       "cache_read": 0.2,
       "cache_write": 2.5
     },
-    "gpt-5.4": {
+    "gpt-6.1-sol": {
       "provider": "openai",
-      "input": 2.5,
-      "output": 15,
-      "cache_read": 0.25,
-      "cache_write": 0
-    },
-    "gpt-5.4-mini": {
-      "provider": "openai",
-      "input": 0.75,
-      "output": 4.5,
-      "cache_read": 0.075,
-      "cache_write": 0
-    },
-    "gemini-4-argon": {
-      "provider": "google",
       "input": 2,
       "output": 10,
       "cache_read": 0.1,
-      "cache_write": 0
+      "cache_write": 2.5
+    },
+    "gpt-6.1-terra": {
+      "provider": "openai",
+      "input": 1,
+      "output": 5,
+      "cache_read": 0.05,
+      "cache_write": 1.25
+    },
+    "gpt-6.2-sol": {
+      "provider": "openai",
+      "input": 2,
+      "output": 10,
+      "cache_read": 0.1,
+      "cache_write": 2.5
     },
     "kimi-k3": {
       "provider": "moonshotai",
