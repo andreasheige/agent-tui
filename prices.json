@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "note": "USD per million tokens, first-party API list prices from models.dev (provider -> model). Updated by scripts/update_prices.py. Cache writes at the 5-minute rate; a provider with no published cache-write rate has 0.",
   "models": {
     "claude-3-5-haiku": {
@@ -114,6 +114,13 @@
       "cache_read": 0.2,
       "cache_write": 5
     },
+    "claude-opus-5-6": {
+      "provider": "anthropic",
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2,
+      "cache_write": 5
+    },
     "claude-sonnet-4": {
       "provider": "anthropic",
       "input": 3,
@@ -143,6 +150,13 @@
       "cache_write": 2.5
     },
     "claude-sonnet-5-5": {
+      "provider": "anthropic",
+      "input": 2,
+      "output": 10,
+      "cache_read": 0.1,
+      "cache_write": 2.5
+    },
+    "claude-sonnet-5-6": {
       "provider": "anthropic",
       "input": 2,
       "output": 10,
